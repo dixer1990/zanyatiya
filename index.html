@@ -253,7 +253,53 @@ textarea{resize:vertical;min-height:70px}
 .stats small{display:block;color:var(--mut);font-size:13px}
 .stats b{font-size:20px}
 .neg{color:var(--bad)}
-.paid{color:var(--ok);font-weight:600}.unp{color:var(--bad);font-weight:600}
+.paid{color:var(--ok);font-weight:600}
+.pin{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:10px;background:var(--warnb);color:var(--warn);margin-left:6px;vertical-align:1px}
+.prep{background:var(--card);border-radius:12px;padding:8px 10px 4px;margin:0 0 8px}
+.prep .ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+.prep .ph b{font-size:14px}.prep .ph small{color:var(--mut);font-size:12px;white-space:nowrap}
+.pi{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink);margin:0}
+.prep .ph + .pi{border-top:0}
+.pi input{width:auto;margin:3px 0 0;transform:scale(1.3);flex:none}
+.pi small{display:block;color:var(--mut);font-size:12px}
+.pi.done span{text-decoration:line-through;color:var(--mut)}
+.prep .more{display:block;text-align:left;padding:6px 0;font-size:13px}
+/* «Итог дня»: стеклянный фон поверх приложения, карточки в цветах выбранной темы */
+#deck{position:fixed;inset:0;z-index:18;display:flex;flex-direction:column;animation:dkFade .28s ease-out;
+  --dkc:color-mix(in srgb,var(--acc) 13%,var(--bg));--dkc2:color-mix(in srgb,var(--acc) 5%,var(--bg))}
+.dk-bg{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),color-mix(in srgb,var(--bg) 34%,transparent);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+:root[data-mode=dark] .dk-bg{background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),color-mix(in srgb,var(--bg) 52%,transparent)}
+:root[data-mode=dark] #deck{--dkc:color-mix(in srgb,var(--acc) 15%,var(--bg));--dkc2:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+@keyframes dkFade{from{opacity:0}to{opacity:1}}
+@keyframes dkRise{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+body.deck-open{overflow:hidden}
+.dk-head{position:relative;z-index:1;display:flex;justify-content:flex-end;padding:calc(10px + env(safe-area-inset-top)) 14px 0;max-width:560px;width:100%;margin:0 auto;height:calc(52px + env(safe-area-inset-top))}
+.dk-head .x{width:42px;height:42px;border-radius:21px;color:var(--ink);font-size:16px;flex:none;
+  border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);background:color-mix(in srgb,var(--dkc) 70%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px -8px rgba(0,0,0,.35)}
+.dk-stage{position:relative;z-index:1;flex:1;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;animation:dkRise .38s cubic-bezier(.2,.8,.2,1)}
+.dk{position:absolute;left:50%;top:10px;bottom:16px;margin:0;border-radius:26px;border:1px solid color-mix(in srgb,var(--acc) 24%,transparent);
+  background:linear-gradient(170deg,var(--dkc) 0%,var(--dkc2) 55%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 18px 40px -14px color-mix(in srgb,var(--acc) 45%,rgba(0,0,0,.4));overflow:hidden}
+:root[data-mode=dark] .dk{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px -12px rgba(0,0,0,.7)}
+.dk-in{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 18px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.dk textarea,.dk input{touch-action:pan-y}
+.dk:not(.cur) .dk-in{pointer-events:none;overflow:hidden}
+.dk-top{position:relative;margin:0 -16px 12px;padding:14px 16px 10px;background:var(--dkc);border-top:6px solid var(--acc);border-bottom:1px solid color-mix(in srgb,var(--acc) 18%,transparent)}
+.dk-top.ok{border-top-color:var(--ok)}.dk-top.off{border-top-color:var(--ghost)}
+.dk-top b{display:block;font-size:22px;line-height:1.2;margin:2px 0}.dk-top small{color:var(--mut);font-size:13px}
+.dk-top .st{float:right;font-size:12px;font-weight:600;padding:2px 9px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.dk-top.ok .st{background:var(--okb);color:var(--ok)}.dk-top.off .st{background:var(--chip);color:var(--mut)}
+.dk .prep{border:1px solid color-mix(in srgb,var(--acc) 18%,transparent);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.dk .seg{border-color:color-mix(in srgb,var(--acc) 20%,transparent);background:color-mix(in srgb,var(--card) 65%,transparent)}
+.dk .seg button:not(.on){background:transparent}
+.dk textarea,.dk input:not([type=checkbox]){background:color-mix(in srgb,var(--field) 75%,transparent);border-color:color-mix(in srgb,var(--acc) 18%,var(--line))}
+.dk .stats>div,.dk .box{background:color-mix(in srgb,var(--card) 65%,transparent)}
+.dk-foot{display:flex;align-items:center;justify-content:center;gap:6px;padding:2px 0 calc(12px + env(safe-area-inset-bottom))}
+.dk-foot i{width:7px;height:7px;border-radius:4px;background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width .2s,background .2s}
+.dk-foot i.on{width:20px;background:var(--acc)}.dk-foot i.ok{background:color-mix(in srgb,var(--ok) 70%,transparent)}.dk-foot i.ok.on{background:var(--acc)}
+@media (prefers-reduced-motion:reduce){#deck,.dk-stage{animation:none}}
+.unp{color:var(--bad);font-weight:600}
 label.check{display:flex;align-items:flex-start;gap:10px;color:var(--ink);font-size:15px}
 label.check input{width:auto;margin:3px 0 0;transform:scale(1.3);flex:none}
 h2{margin:0 40px 4px 0;font-size:21px}
@@ -349,7 +395,7 @@ body.sheet-open{overflow:hidden}
 'use strict';
 /* Темы 5–9 классов по Федеральной рабочей программе «Русский язык. 5–9 классы» (раздел «Содержание обучения») */
 const PROGRAM = {"5":[{"s":"Общие сведения о языке","t":[["5-1-1","Богатство и выразительность русского языка"],["5-1-2","Лингвистика как наука о языке, основные разделы"]]},{"s":"Язык и речь","t":[["5-2-1","Речь устная и письменная; монолог, диалог, полилог"],["5-2-2","Виды речевой деятельности, аудирования и чтения"],["5-2-3","Речевые формулы приветствия, прощания, просьбы, благодарности"]]},{"s":"Текст","t":[["5-3-1","Текст и его признаки; тема и главная мысль"],["5-3-2","Микротема, ключевые слова"],["5-3-3","Типы речи: описание, повествование, рассуждение"],["5-3-4","Композиция текста; абзац"],["5-3-5","Средства связи предложений и частей текста"],["5-3-6","Повествование как тип речи. Рассказ"],["5-3-7","Смысловой анализ текста"],["5-3-8","Изложение: подробное, выборочное, сжатое; с изменением лица"],["5-3-9","План текста: простой и сложный"]]},{"s":"Функциональные разновидности языка","t":[["5-4-1","Общее представление о функциональных разновидностях языка"]]},{"s":"Фонетика. Графика. Орфоэпия","t":[["5-5-1","Звук как единица языка; смыслоразличительная роль звука"],["5-5-2","Система гласных и согласных звуков"],["5-5-3","Изменение звуков в речевом потоке; транскрипция"],["5-5-4","Слог. Ударение и его свойства"],["5-5-5","Соотношение звуков и букв"],["5-5-6","Способы обозначения [й’] и мягкости согласных"],["5-5-7","Фонетический анализ слова"],["5-5-8","Прописные и строчные буквы"],["5-5-9","Интонация, её функции"]]},{"s":"Орфография","t":[["5-6-1","Понятие орфограммы; буквенные и небуквенные орфограммы"],["5-6-2","Разделительные Ъ и Ь"]]},{"s":"Лексикология","t":[["5-7-1","Лексическое значение слова и способы его толкования"],["5-7-2","Однозначные и многозначные слова; прямое и переносное значение"],["5-7-3","Тематические группы слов; родовые и видовые понятия"],["5-7-4","Синонимы, антонимы, омонимы, паронимы"],["5-7-5","Лексические словари"],["5-7-6","Лексический анализ слова"]]},{"s":"Морфемика. Орфография","t":[["5-8-1","Морфема; основа слова; виды морфем"],["5-8-2","Чередование звуков в морфемах"],["5-8-3","Морфемный анализ слова"],["5-8-4","Слова с суффиксами оценки"],["5-8-5","Безударные проверяемые и непроверяемые гласные в корне"],["5-8-6","Проверяемые, непроверяемые и непроизносимые согласные в корне"],["5-8-7","Ё – О после шипящих в корне"],["5-8-8","Неизменяемые приставки и приставки на -з (-с)"],["5-8-9","Ы – И после приставок"],["5-8-10","Ы – И после Ц"],["5-8-11","Орфографический анализ слова"]]},{"s":"Морфология (введение)","t":[["5-9-1","Морфология как раздел грамматики; грамматическое значение"],["5-9-2","Части речи; система частей речи"]]},{"s":"Имя существительное","t":[["5-10-1","Имя существительное как часть речи"],["5-10-2","Лексико-грамматические разряды существительных"],["5-10-3","Род, число, падеж существительных"],["5-10-4","Существительные общего рода"],["5-10-5","Существительные только ед. или только мн. числа"],["5-10-6","Типы склонения; разносклоняемые и несклоняемые"],["5-10-7","Морфологический анализ существительного"],["5-10-8","Нормы произношения, ударения, словоизменения существительных"],["5-10-9","Правописание собственных имён"],["5-10-10","Ь на конце существительных после шипящих"],["5-10-11","Безударные окончания существительных"],["5-10-12","О – Е (Ё) после шипящих и Ц в суффиксах и окончаниях существительных"],["5-10-13","Суффиксы -ЧИК- – -ЩИК-, -ЕК- – -ИК-"],["5-10-14","Корни с чередованием а//о (-лаг- – -лож-, -раст- – -рос-, -гар- – -гор-, -клан- – -клон-)"],["5-10-15","НЕ с существительными"]]},{"s":"Имя прилагательное","t":[["5-11-1","Имя прилагательное как часть речи"],["5-11-2","Полные и краткие прилагательные"],["5-11-3","Морфологический анализ прилагательного"],["5-11-4","Нормы словоизменения, произношения, ударения прилагательных"],["5-11-5","Безударные окончания прилагательных"],["5-11-6","О – Е после шипящих и Ц в суффиксах и окончаниях прилагательных"],["5-11-7","Краткие прилагательные с основой на шипящий"],["5-11-8","НЕ с прилагательными"]]},{"s":"Глагол","t":[["5-12-1","Глагол как часть речи"],["5-12-2","Вид глагола; возвратные и невозвратные глаголы"],["5-12-3","Инфинитив; основы инфинитива и настоящего (будущего простого) времени"],["5-12-4","Спряжение глагола"],["5-12-5","Морфологический анализ глагола"],["5-12-6","Нормы словоизменения и ударения в глагольных формах"],["5-12-7","Корни с чередованием е//и (-бер- – -бир-, -блест- – -блист-, -стел- – -стил-)"],["5-12-8","Ь после шипящих в инфинитиве и во 2-м лице ед. ч."],["5-12-9","-ТСЯ и -ТЬСЯ; суффиксы -ОВА- – -ЕВА-, -ЫВА- – -ИВА-"],["5-12-10","Безударные личные окончания глагола"],["5-12-11","Гласная перед суффиксом -Л- в прошедшем времени"],["5-12-12","НЕ с глаголами"]]},{"s":"Синтаксис. Пунктуация","t":[["5-13-1","Словосочетание и предложение как единицы синтаксиса"],["5-13-2","Словосочетание: признаки, виды, средства связи"],["5-13-3","Синтаксический анализ словосочетания"],["5-13-4","Виды предложений по цели высказывания и эмоциональной окраске"],["5-13-5","Грамматическая основа; способы выражения подлежащего и сказуемого"],["5-13-6","Тире между подлежащим и сказуемым"],["5-13-7","Распространённые и нераспространённые предложения"],["5-13-8","Второстепенные члены: определение, дополнение, обстоятельство"],["5-13-9","Однородные члены и знаки препинания при них"],["5-13-10","Обобщающее слово при однородных членах"],["5-13-11","Обращение и знаки препинания"],["5-13-12","Синтаксический анализ простого и осложнённого предложения"],["5-13-13","Простые и сложные предложения; бессоюзная и союзная связь"],["5-13-14","Знаки препинания в сложном предложении"],["5-13-15","Прямая речь и её оформление"],["5-13-16","Диалог и его оформление на письме"],["5-13-17","Пунктуационный анализ предложения"]]}],"6":[{"s":"Общие сведения о языке","t":[["6-1-1","Русский язык — государственный язык РФ и язык межнационального общения"],["6-1-2","Понятие о литературном языке"]]},{"s":"Язык и речь","t":[["6-2-1","Монолог-описание, -повествование, -рассуждение; сообщение на лингвистическую тему"],["6-2-2","Виды диалога: побуждение к действию, обмен мнениями"]]},{"s":"Текст","t":[["6-3-1","Смысловой анализ текста: композиция, микротемы, абзацы, средства связи"],["6-3-2","План текста (простой, сложный, назывной, вопросный); пересказ"],["6-3-3","Описание как тип речи: внешность, помещение, природа, местность, действия"]]},{"s":"Функциональные разновидности языка","t":[["6-4-1","Официально-деловой стиль: заявление, расписка"],["6-4-2","Научный стиль: словарная статья, научное сообщение"]]},{"s":"Лексикология","t":[["6-5-1","Исконно русские и заимствованные слова"],["6-5-2","Неологизмы, устаревшие слова (историзмы и архаизмы)"],["6-5-3","Общеупотребительная лексика и лексика ограниченного употребления"],["6-5-4","Нейтральная, высокая и сниженная лексика"],["6-5-5","Фразеологизмы, их признаки и значение"],["6-5-6","Эпитеты, метафоры, олицетворения"],["6-5-7","Лексические словари; лексический анализ"]]},{"s":"Словообразование. Орфография","t":[["6-6-1","Формообразующие и словообразующие морфемы; производящая основа"],["6-6-2","Способы словообразования"],["6-6-3","Понятие об этимологии"],["6-6-4","Морфемный и словообразовательный анализ"],["6-6-5","Сложные и сложносокращённые слова"],["6-6-6","Корень с чередованием -кас- – -кос-"],["6-6-7","Приставки ПРЕ- и ПРИ-"]]},{"s":"Имя существительное","t":[["6-7-1","Словообразование существительных"],["6-7-2","Нормы произношения, ударения, словоизменения существительных"],["6-7-3","ПОЛ- и ПОЛУ- со словами"],["6-7-4","Морфологический анализ существительного"]]},{"s":"Имя прилагательное","t":[["6-8-1","Качественные, относительные, притяжательные прилагательные"],["6-8-2","Степени сравнения качественных прилагательных"],["6-8-3","Словообразование прилагательных"],["6-8-4","Н и НН в прилагательных"],["6-8-5","Суффиксы -К- и -СК-"],["6-8-6","Сложные прилагательные"],["6-8-7","Нормы произношения и ударения прилагательных"],["6-8-8","Морфологический анализ прилагательного"]]},{"s":"Имя числительное","t":[["6-9-1","Имя числительное как часть речи"],["6-9-2","Разряды по значению: количественные (целые, дробные, собирательные), порядковые"],["6-9-3","Простые, сложные, составные числительные"],["6-9-4","Склонение количественных и порядковых числительных"],["6-9-5","Собирательные числительные: образование и употребление"],["6-9-6","Правописание числительных: Ь, двойные согласные, слитно, раздельно, через дефис, окончания"],["6-9-7","Морфологический анализ числительного"]]},{"s":"Местоимение","t":[["6-10-1","Местоимение как часть речи"],["6-10-2","Разряды местоимений"],["6-10-3","Склонение местоимений"],["6-10-4","Употребление местоимений; местоимения 3-го лица; местоимения как средство связи"],["6-10-5","НЕ и НИ в местоимениях"],["6-10-6","Слитное, раздельное и дефисное написание местоимений"],["6-10-7","Морфологический анализ местоимения"]]},{"s":"Глагол","t":[["6-11-1","Переходные и непереходные глаголы"],["6-11-2","Разноспрягаемые глаголы"],["6-11-3","Безличные глаголы; личные глаголы в безличном значении"],["6-11-4","Наклонения: изъявительное, условное, повелительное"],["6-11-5","Ь в повелительном наклонении"],["6-11-6","Нормы ударения и словоизменения глаголов"],["6-11-7","Видо-временная соотнесённость глагольных форм в тексте"],["6-11-8","Морфологический анализ глагола"]]}],"7":[{"s":"Общие сведения о языке","t":[["7-1-1","Язык как развивающееся явление; связь языка, культуры и истории"]]},{"s":"Язык и речь","t":[["7-2-1","Монолог-описание, -рассуждение, -повествование"],["7-2-2","Виды диалога: побуждение, обмен мнениями, запрос и сообщение информации"]]},{"s":"Текст","t":[["7-3-1","Текст как речевое произведение (обобщение)"],["7-3-2","План текста (в т. ч. тезисный); главная и второстепенная информация"],["7-3-3","Способы и средства связи предложений (обобщение)"],["7-3-4","Средства выразительности: фонетические, словообразовательные, лексические"],["7-3-5","Рассуждение как тип речи"],["7-3-6","Смысловой анализ текста"]]},{"s":"Функциональные разновидности языка","t":[["7-4-1","Разговорная речь, функциональные стили, язык художественной литературы"],["7-4-2","Публицистический стиль: репортаж, заметка, интервью"],["7-4-3","Официально-деловой стиль: инструкция"]]},{"s":"Причастие","t":[["7-5-1","Причастие как особая форма глагола"],["7-5-2","Действительные и страдательные причастия"],["7-5-3","Полные и краткие формы страдательных причастий"],["7-5-4","Причастия настоящего и прошедшего времени; склонение"],["7-5-5","Правописание окончаний и суффиксов причастий"],["7-5-6","Н и НН в причастиях и отглагольных прилагательных"],["7-5-7","НЕ с причастиями"],["7-5-8","Созвучные причастия и прилагательные (висящий — висячий)"],["7-5-9","Причастный оборот и знаки препинания"],["7-5-10","Морфологический анализ причастия"]]},{"s":"Деепричастие","t":[["7-6-1","Деепричастие как особая форма глагола"],["7-6-2","Деепричастия совершенного и несовершенного вида"],["7-6-3","Деепричастный оборот и знаки препинания"],["7-6-4","Построение предложений с деепричастиями"],["7-6-5","Ударение и гласные в суффиксах; НЕ с деепричастиями"],["7-6-6","Морфологический анализ деепричастия"]]},{"s":"Наречие","t":[["7-7-1","Наречие как часть речи; разряды по значению"],["7-7-2","Степени сравнения наречий"],["7-7-3","Словообразование наречий"],["7-7-4","Наречия: слитно, раздельно, через дефис"],["7-7-5","Н и НН в наречиях на -О (-Е)"],["7-7-6","Суффиксы -О и -А на конце наречий; О – Е после шипящих"],["7-7-7","Ь после шипящих на конце наречий"],["7-7-8","НЕ с наречиями"],["7-7-9","Морфологический анализ наречия"]]},{"s":"Слова категории состояния","t":[["7-8-1","Слова категории состояния: значение, признаки, функция"]]},{"s":"Служебные части речи","t":[["7-9-1","Служебные части речи: общая характеристика"]]},{"s":"Предлог","t":[["7-10-1","Предлоги производные и непроизводные, простые и составные"],["7-10-2","Употребление предлогов (из – с, в – на и др.)"],["7-10-3","Правописание производных предлогов"]]},{"s":"Союз","t":[["7-11-1","Союзы сочинительные и подчинительные; одиночные, двойные, повторяющиеся"],["7-11-2","Правописание союзов"],["7-11-3","Знаки препинания в сложном союзном предложении и при союзе И"]]},{"s":"Частица","t":[["7-12-1","Частица как служебная часть речи"],["7-12-2","Разряды частиц: формообразующие, отрицательные, модальные"],["7-12-3","Различение НЕ и НИ; приставка НЕ- и частица НЕ"],["7-12-4","Дефис с -ТО, -ТАКИ, -КА"]]},{"s":"Междометия и звукоподражательные слова","t":[["7-13-1","Междометия: разряды по значению, производные и непроизводные"],["7-13-2","Звукоподражательные слова"],["7-13-3","Знаки препинания при междометиях"]]},{"s":"Омонимия","t":[["7-14-1","Омонимия слов разных частей речи"]]}],"8":[{"s":"Общие сведения о языке","t":[["8-1-1","Русский язык в кругу других славянских языков"]]},{"s":"Язык и речь","t":[["8-2-1","Монолог разных типов; выступление с научным сообщением"],["8-2-2","Диалог"]]},{"s":"Текст","t":[["8-3-1","Текст и его основные признаки"],["8-3-2","Особенности типов речи: повествование, описание, рассуждение"],["8-3-3","Информационная переработка: тезисы, конспект, лингвистические словари"]]},{"s":"Функциональные разновидности языка","t":[["8-4-1","Официально-деловой стиль: заявление, объяснительная записка, автобиография, характеристика"],["8-4-2","Научный стиль: реферат, доклад на научную тему"],["8-4-3","Сочетание функциональных разновидностей в тексте"]]},{"s":"Синтаксис (введение)","t":[["8-5-1","Синтаксис как раздел лингвистики; функции знаков препинания"]]},{"s":"Словосочетание","t":[["8-6-1","Признаки словосочетания; глагольные, именные, наречные"],["8-6-2","Подчинительная связь: согласование, управление, примыкание"],["8-6-3","Синтаксический анализ словосочетания"],["8-6-4","Грамматическая синонимия; нормы построения словосочетаний"]]},{"s":"Предложение","t":[["8-7-1","Признаки предложения; виды по цели высказывания и эмоциональной окраске"],["8-7-2","Интонация, логическое ударение, знаки препинания"],["8-7-3","Простые и сложные; двусоставные и односоставные"],["8-7-4","Распространённые и нераспространённые; полные и неполные"],["8-7-5","Предложения со словами ДА и НЕТ"],["8-7-6","Нормы построения простого предложения; инверсия"]]},{"s":"Двусоставное предложение","t":[["8-8-1","Подлежащее и способы его выражения"],["8-8-2","Виды сказуемого: простое глагольное, составное глагольное, составное именное"],["8-8-3","Тире между подлежащим и сказуемым"],["8-8-4","Согласование сказуемого с подлежащим"],["8-8-5","Определение согласованное и несогласованное"],["8-8-6","Приложение"],["8-8-7","Дополнение прямое и косвенное"],["8-8-8","Виды обстоятельств"]]},{"s":"Односоставные предложения","t":[["8-9-1","Односоставные предложения и их признаки; отличие от неполных"],["8-9-2","Назывные предложения"],["8-9-3","Определённо-личные, неопределённо-личные, обобщённо-личные"],["8-9-4","Безличные предложения"],["8-9-5","Синонимия односоставных и двусоставных предложений"]]},{"s":"Простое осложнённое предложение","t":[["8-10-1","Однородные члены: признаки, союзная и бессоюзная связь"],["8-10-2","Однородные и неоднородные определения"],["8-10-3","Обобщающие слова при однородных членах и знаки препинания"],["8-10-4","Двойные союзы (не только… но и, как… так и); повторяющиеся союзы"],["8-10-5","Знаки препинания в простом и сложном предложении с союзом И"],["8-10-6","Обособленные определения и приложения"],["8-10-7","Обособленные обстоятельства и дополнения"],["8-10-8","Уточняющие члены; пояснительные и присоединительные конструкции"],["8-10-9","Сравнительный оборот и знаки препинания"],["8-10-10","Обращение"],["8-10-11","Вводные слова и конструкции; группы по значению"],["8-10-12","Вставные конструкции"],["8-10-13","Омонимия членов предложения и вводных слов"],["8-10-14","Знаки препинания при вводных, вставных конструкциях, обращениях, междометиях"],["8-10-15","Синтаксический и пунктуационный анализ простого предложения"]]}],"9":[{"s":"Общие сведения о языке","t":[["9-1-1","Роль русского языка в Российской Федерации; русский язык в современном мире"]]},{"s":"Язык и речь","t":[["9-2-1","Виды речи и речевой деятельности (повторение)"],["9-2-2","Сочинения, в том числе по картинам и иллюстрациям"],["9-2-3","Изложение: подробное, сжатое, выборочное"]]},{"s":"Текст","t":[["9-3-1","Сочетание типов речи в тексте"],["9-3-2","Средства выразительности в текстах разных типов речи"],["9-3-3","Информационная переработка текста"]]},{"s":"Функциональные разновидности языка","t":[["9-4-1","Функциональные стили и язык художественной литературы (обобщение)"],["9-4-2","Научный стиль: тезисы, конспект, реферат, рецензия"],["9-4-3","Язык художественной литературы; изобразительно-выразительные средства"]]},{"s":"Сложное предложение","t":[["9-5-1","Понятие о сложном предложении; классификация"]]},{"s":"Сложносочинённое предложение","t":[["9-6-1","Строение и виды сложносочинённых предложений"],["9-6-2","Средства связи частей ССП"],["9-6-3","Знаки препинания в ССП"],["9-6-4","Синтаксический и пунктуационный анализ ССП"]]},{"s":"Сложноподчинённое предложение","t":[["9-7-1","Главная и придаточная части; союзы и союзные слова"],["9-7-2","Придаточные определительные"],["9-7-3","Придаточные изъяснительные"],["9-7-4","Придаточные места и времени"],["9-7-5","Придаточные причины, цели и следствия"],["9-7-6","Придаточные условия и уступки"],["9-7-7","Придаточные образа действия, меры и степени, сравнительные"],["9-7-8","Нормы построения СПП; типичные ошибки"],["9-7-9","СПП с несколькими придаточными: однородное, неоднородное, последовательное подчинение"],["9-7-10","Знаки препинания в СПП"],["9-7-11","Синтаксический и пунктуационный анализ СПП"]]},{"s":"Бессоюзное сложное предложение","t":[["9-8-1","Смысловые отношения между частями БСП"],["9-8-2","БСП со значением перечисления: запятая и точка с запятой"],["9-8-3","БСП со значением причины, пояснения, дополнения: двоеточие"],["9-8-4","БСП со значением противопоставления, времени, условия, следствия, сравнения: тире"],["9-8-5","Синтаксический и пунктуационный анализ БСП"]]},{"s":"Сложные предложения с разными видами связи","t":[["9-9-1","Сложные предложения с разными видами союзной и бессоюзной связи"],["9-9-2","Знаки препинания и анализ таких предложений"]]},{"s":"Прямая и косвенная речь","t":[["9-10-1","Прямая и косвенная речь; их синонимия"],["9-10-2","Цитирование и способы включения цитат"],["9-10-3","Знаки препинания при прямой, косвенной речи и цитировании"]]}]};
-const VERSION = '1.32 · 5 декабря 2026';
+const VERSION = '1.33 · 5 декабря 2026';
 const KEY = 'uchet-data-v1';
 
 /* ---------- даты ---------- */
@@ -739,8 +785,9 @@ function card(o) {
     right = `<div class="acts">${chk}${rubBtn}${docBtn}</div>`;
   }
   const dot = bal(o.sid).unpaid >= S.limit ? '<i class="dot"></i>' : '';
+  const pn = o.status !== 'cancel' && o.status !== 'done' ? prepOpen(o) : 0;
   return `<div class="les ${cls}" data-a="openLes" data-r="${ref}"><div class="tm">${o.time}</div>
-    <div class="mid"><b>${esc(s.name)}${dot}</b><small>${sub.join(' · ')}</small></div>${right}</div>`;
+    <div class="mid"><b>${esc(s.name)}${dot}${pn ? `<span class="pin">📌 ${pn}</span>` : ''}</b><small>${sub.join(' · ')}</small></div>${right}</div>`;
 }
 function taskCard(t) {
   return `<div class="les task${t.done ? ' tdone' : ''}" data-a="openTask" data-id="${t.id}"><div class="tm">${t.from || ''}</div>
@@ -779,6 +826,7 @@ function todayHtml() {
   let h = `<div class="todaybox"><div class="th"><b>Сегодня · ${fmtD(t)}${off ? ' · выходной' : ''}</b><small id="todayNext">${esc(todayNext())}</small></div>`;
   if (act.length) h += `<div class="row" style="border:0;padding:0 4px 8px;margin-top:-4px"><span class="muted" style="font-size:13px">занятий: ${act.length}${dn.length ? `, проведено: ${dn.length}` : ''}${holOf(t) ? ' · ' + esc(holOf(t).name.toLowerCase()) : ''}</span><button class="link" style="padding:0;font-size:14px;font-weight:600" data-a="dayOpen">Итог дня ›</button></div>`;
   h += items.length ? items.map(o => o.task ? taskCard(o.task) : card(o)).join('') : `<div class="none">${off ? 'выходной' : 'сегодня занятий нет'}</div>`;
+  { const nd = prepNextDay(); if (nd) h += `<div style="margin-top:8px">${prepListHtml(nd, `На ${dayWord(nd)} подготовить`)}</div>`; }
   return h + '</div>';
 }
 function vSched() {
@@ -938,7 +986,7 @@ function vMore() {
 const VIEWS = { sched: vSched, stu: vStu, money: vMoney, more: vMore };
 const TITLES = { sched: 'Расписание', stu: 'Ученики', money: 'Деньги', more: 'Ещё' };
 function render() {
-  BAL = {}; COV = {};
+  BAL = {}; COV = {}; PM = null;
   $('#title').textContent = TITLES[tab];
   $('#view').innerHTML = VIEWS[tab]();
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
@@ -962,8 +1010,8 @@ function drawSheet() {
 }
 function hideSheet() { sheetFn = null; document.body.classList.remove('sheet-open'); $('#panel').innerHTML = ''; }
 function closeSheet() { if (!sheetFn) return; if (history.state && history.state.sh) history.back(); else hideSheet(); }
-window.addEventListener('popstate', hideSheet);
-function refresh() { BAL = {}; COV = {}; render(); drawSheet(); }
+window.addEventListener('popstate', () => { if (sheetFn) hideSheet(); else if (DK) dkClose(true); });
+function refresh() { BAL = {}; COV = {}; PM = null; render(); drawSheet(); if (DK) dkRedrawAll(); }
 
 let toastT;
 function toast(msg, undo) {
@@ -996,6 +1044,7 @@ function sLes(ref) {
   h += `<div class="btns"><button class="btn" data-a="lesMoveForm" data-r="${ref}">→ Перенести</button>${o.status === 'cancel' ? '' : `<button class="btn danger" data-a="lesCancelForm" data-r="${ref}">✕ Отменить</button>`}</div>`;
   if (o.kind === 'slot' && o.moved && o.status !== 'done') h += `<button class="link" data-a="lesRestore" data-r="${ref}">Вернуть на время по расписанию</button>`;
   if (o.kind === 'extra' && o.status !== 'done') h += `<button class="link danger" data-a="lesDel" data-r="${ref}">Удалить это разовое занятие</button>`;
+  if (o.status !== 'cancel') h += prepLesHtml(o, true);
   const ph = prevHw(o);
   h += prevBlock(ph);
   if (o.topic || o.hw) h += `<div class="box"><b>Это занятие</b>${o.topic ? `<br><b>Проходили:</b> ${nl(o.topic)}` : ''}${o.hw ? `<br><b>ДЗ:</b> ${nl(o.hw)}` : ''}</div>`;
@@ -1446,6 +1495,242 @@ function forecastHtml(ym) {
   return h + `<div class="muted" style="font-size:12px;margin-top:6px">Прогноз — если всё пройдёт по расписанию. Это заработанное за занятия, а не поступившие оплаты.</div></div>`;
 }
 
+
+/* ---------- подготовка к занятиям: что подготовить к следующему уроку ---------- */
+// пункт: { id, sid, k (предмет), t (текст), after ('дата время' урока, на котором записали) или ref (конкретное занятие), src, done (дата) }
+const prepAll = () => (S.prep || (S.prep = []));
+let PM = null;                 // кэш: занятие → его пункты
+function prepTarget(it) {
+  let after = it.after || '';
+  if (it.ref) { const o = getOcc(it.ref); if (o && o.status !== 'cancel') return o; if (o) after = o.date + ' ' + o.time; }
+  if (!after) return null;
+  const d0 = after.slice(0, 10);
+  const L = occ(d0, addD(d0, 70)).filter(x => x.sid === it.sid && x.status !== 'cancel' && (x.date + ' ' + x.time) > after);
+  const M = L.filter(x => subjKey(x) === (it.k || ''));
+  return M[0] || L[0] || null;
+}
+function prepMap() {
+  if (PM) return PM; PM = {};
+  for (const it of prepAll()) { if (it.done && it.done < today()) continue; const o = prepTarget(it); if (o) (PM[refOf(o)] = PM[refOf(o)] || []).push(it); }
+  return PM;
+}
+const prepOpen = o => (prepMap()[refOf(o)] || []).filter(x => !x.done).length;
+// следующий день, где есть занятия с подготовкой (обычно завтра)
+function prepNextDay() {
+  for (let i = 1; i <= 7; i++) { const d = addD(today(), i); if (occ(d, d).some(o => o.status !== 'cancel' && (prepMap()[refOf(o)] || []).length)) return d; }
+  return null;
+}
+const dayWord = d => d === addD(today(), 1) ? 'завтра' : WDF[wdOf(d) - 1].replace(/а$/, 'у');
+function prepListHtml(d, title, empty) {
+  const M = prepMap(), rows = [];
+  for (const o of occ(d, d).filter(o => o.status !== 'cancel')) for (const it of (M[refOf(o)] || [])) rows.push({ o, it });
+  if (!rows.length) return empty ? `<div class="prep"><div class="ph"><b>📌 ${title}</b></div><p class="muted" style="font-size:13px;margin:2px 0 6px">${empty}</p></div>` : '';
+  const left = rows.filter(r => !r.it.done).length;
+  return `<div class="prep"><div class="ph"><b>📌 ${title}</b><small>${left ? `осталось ${left} из ${rows.length}` : 'всё готово ✓'}</small></div>` +
+    rows.map(({ o, it }) => `<label class="pi${it.done ? ' done' : ''}"><input type="checkbox" data-prep="${it.id}"${it.done ? ' checked' : ''}><span>${esc(it.t)}<small>${esc(stu(o.sid).name)}${o.label ? ' · ' + esc(o.label) : ''} · ${o.time}</small></span></label>`).join('') +
+    `<button class="link more" data-a="prepAllOpen">вся подготовка на неделю ›</button></div>`;
+}
+// пункты, привязанные к одному занятию (в окне занятия и в «Итоге дня»)
+function prepLesHtml(o, withAdd) {
+  const L = prepMap()[refOf(o)] || [];
+  if (!L.length && !withAdd) return '';
+  let h = `<div class="prep" style="border:1px solid var(--line)"><div class="ph"><b>📌 Подготовить к этому занятию</b>${L.length ? `<small>${L.filter(x => x.done).length} из ${L.length}</small>` : ''}</div>`;
+  h += L.map(it => `<label class="pi${it.done ? ' done' : ''}"><input type="checkbox" data-prep="${it.id}"${it.done ? ' checked' : ''}><span>${esc(it.t)}</span></label>`).join('');
+  if (!L.length) h += `<p class="muted" style="font-size:13px;margin:2px 0 4px">Пока ничего.</p>`;
+  if (withAdd) h += `<div style="display:flex;gap:6px;margin:6px 0"><input id="f_prepadd" placeholder="например: распечатать вариант 14" style="margin:0"><button class="btn" style="min-height:40px;padding:6px 12px;flex:none" data-a="prepAdd" data-r="${refOf(o)}">+</button></div>`;
+  return h + '</div>';
+}
+// что уже записано «к следующему» на этом занятии — чтобы поле можно было поправить
+const prepSrcText = ref => prepAll().filter(x => x.src === ref && !x.done).map(x => x.t).join('\n');
+function prepSaveFrom(o, text) {
+  const ref = refOf(o);
+  S.prep = prepAll().filter(x => !(x.src === ref && !x.done));
+  for (const t of String(text || '').split(/\n+/).map(x => x.replace(/^[-•\s]+/, '').trim()).filter(Boolean))
+    S.prep.push({ id: uid(), sid: o.sid, k: subjKey(o), after: o.date + ' ' + o.time, src: ref, t });
+  PM = null;
+}
+function sPrepAll() {
+  const t = today(); let h = `<h2>Подготовка к занятиям</h2><p class="muted">На ближайшие 7 дней. Пункты появляются, когда вы пишете «К следующему занятию подготовить» в заметках или в «Итоге дня».</p>`, any = false;
+  for (let i = 0; i < 7; i++) {
+    const d = addD(t, i), x = prepListHtml(d, `${i === 0 ? 'Сегодня' : i === 1 ? 'Завтра' : ''}${i < 2 ? ', ' : ''}${fmtD(d)}`);
+    if (x) { any = true; h += x.replace(/<button class="link more"[^>]*>[^<]*<\/button>/, ''); }
+  }
+  return h + (any ? '' : '<div class="empty">На неделю ничего не запланировано.</div>');
+}
+document.addEventListener('change', e => {
+  const id = e.target.dataset && e.target.dataset.prep; if (!id) return;
+  const it = prepAll().find(x => x.id === id); if (!it) return;
+  it.done = e.target.checked ? today() : undefined; save(); PM = null;
+  if (DK) { render(); dkRedrawAll(); return; }
+  render(); drawSheet();
+});
+
+/* ---------- итог дня: колода карточек, которая крутится пальцем как колесо ---------- */
+let DK = null;   // { p: положение колеса (дробное), W, H, R }
+function dkSummaryHtml() {
+  const L = DW.list.map(getOcc).filter(Boolean), dn = L.filter(o => o.status === 'done').length, pdN = L.filter(o => cov(o.sid).paid.has(refOf(o))).length;
+  const owe = [...new Set(L.map(o => o.sid))].map(stu).filter(s => cov(s.id).owed > 0), nd = prepNextDay() || addD(today(), 1);
+  return `<div class="dk-top end"><small>${fmtD(today())}</small><b>День закрыт ✓</b></div>
+    <div class="stats" style="margin-top:0"><div><small>Проведено</small><b>${dn} из ${L.length}</b></div><div><small>Оплачено</small><b>${pdN} из ${L.length}</b></div></div>
+    ${prepListHtml(nd, `На ${dayWord(nd)} подготовить`, 'Ничего не записано. Пункты появятся, если в карточках заполнить «К следующему занятию подготовить».')}
+    ${owe.length ? `<div class="box"><b>Долги</b>${owe.map(s => `<div class="row" data-a="openStu" data-id="${s.id}"><span>${esc(s.name)}</span><b class="neg">${rub(cov(s.id).owed)}</b></div>`).join('')}</div>` : '<p class="muted">Долгов нет 👍</p>'}
+    <div class="btns"><button class="pri" data-a="dkClose">Готово</button></div>`;
+}
+function dkCardHtml(j) {
+  if (j >= DW.list.length) return dkSummaryHtml();
+  const ref = DW.list[j], o0 = getOcc(ref); if (!o0) return '<p class="muted">Занятие удалено.</p>';
+  const dr = DRAFT[ref] || {}, o = Object.assign({}, o0, { topic: dr.topic ?? o0.topic, hw: dr.hw ?? o0.hw });
+  const s = stu(o.sid), c = cov(o.sid), paidNow = c.paid.has(ref), dd = c.due.get(ref);
+  const cls = o.status === 'done' ? 'ok' : o.status === 'cancel' ? 'off' : '';
+  const stt = o.status === 'done' ? '✓ провёл' : o.status === 'cancel' ? (o.charge ? '✕ отмена с оплатой' : '✕ отмена') : 'не отмечено';
+  const st = (v, n) => `<button class="${(v === 'done' && o.status === 'done') || (v === 'cancel' && o.status === 'cancel' && !o.charge) || (v === 'late' && o.charge) ? 'on' : ''}" data-a="dkStatus" data-r="${ref}" data-v="${v}">${n}</button>`;
+  const f = (k, v, rows, ph) => `<textarea class="dkf" data-dk="${k}" data-r="${ref}" rows="${rows}" placeholder="${ph}">${esc(v || '')}</textarea>`;
+  return `<div class="dk-top ${cls}"><span class="st">${stt}</span><small>${o.date === today() ? 'сегодня' : fmtD(o.date)} · ${o.time}–${endT(o.time, o.dur)}</small><b>${esc(s.name)}</b>${o.label ? `<small>${esc(o.label)}</small>` : ''}</div>
+    <div class="seg" style="margin-bottom:10px">${st('done', '✓ Провёл')}${st('cancel', '✕ Отмена')}${st('late', 'Отмена с оплатой')}</div>
+    ${o.status === 'cancel' && !o.charge ? '' : `<div class="row" style="border:0;padding-top:0"><span>${paidNow ? '<span class="paid">Оплачено ✓</span>' : `Оплата: <b class="neg">${rub(dd != null ? dd : priceOf(o))}</b>`}</span>
+      ${paidNow && !S.pays.some(p => p.ref === ref) ? '<small class="muted">из предоплаты</small>' : `<button class="btn" style="min-height:38px;padding:6px 12px" data-a="dkPay" data-r="${ref}">${paidNow ? 'Отменить оплату' : '₽ Оплачено'}</button>`}</div>`}
+    ${prepLesHtml(o, false)}
+    ${prevBlock(prevHw(o))}
+    <label>Что проходили${f('topic', o.topic, 2, 'тема, что получилось и нет')}</label>
+    <label>Домашнее задание${f('hw', o.hw, 2, 'что задано')}</label>
+    <label>Ошибки на занятии (в словарик, через запятую)<input class="dkf" data-dk="errs" data-r="${ref}" value="${esc(dr.errs || '')}" placeholder="например: расчёт, в течение"></label>
+    <label>К следующему занятию подготовить${f('prep', dr.prep != null ? dr.prep : prepSrcText(ref), 2, 'каждый пункт с новой строки')}</label>
+    <p class="muted" style="font-size:12px;margin:-6px 0 4px">Появится в списке к следующему занятию ${esc(s.name)}${o.label ? ' (' + esc(o.label) + ')' : ''}.</p>`;
+}
+// всё набранное в карточке хранится как черновик и записывается, когда карточку пролистнули или закрыли
+document.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.dk; if (!k) return;
+  const r = e.target.dataset.r; DRAFT[r] = DRAFT[r] || {}; DRAFT[r][k] = e.target.value; saveDraft();
+});
+function dkCommit(j) {
+  const ref = DW.list[j], dr = ref && DRAFT[ref]; if (!dr) return false;
+  const o = getOcc(ref); if (!o) return false;
+  const patch = {}; if (dr.topic != null) patch.topic = dr.topic.trim() || undefined; if (dr.hw != null) patch.hw = dr.hw.trim() || undefined;
+  if (Object.keys(patch).length) setOcc(o, patch);
+  if (dr.prep != null) prepSaveFrom(o, dr.prep);
+  if (dr.errs && dr.errs.trim()) addWords(stu(o.sid), dr.errs, o.date);
+  delete DRAFT[ref]; saveDraft(); save(); return true;
+}
+const dkEl = () => document.getElementById('deck');
+function dkMeasure() {
+  const st = document.getElementById('dkStage'); if (!st) return;
+  const w = st.clientWidth, h = st.clientHeight - 18;
+  DK.W = Math.min(420, w - 64); DK.H = h; DK.R = h * .8;                  // центр колеса — далеко под карточками
+  DK.th = Math.asin(Math.min(.95, (DK.W * .4) / (DK.R + h / 2)));         // соседняя карта выглядывает сбоку
+  st.querySelectorAll('.dk').forEach(c => { c.style.width = DK.W + 'px'; c.style.marginLeft = -DK.W / 2 + 'px'; c.style.transformOrigin = `50% ${h + DK.R}px`; });
+}
+function dkPlace() {
+  const n = DW.list.length;
+  document.querySelectorAll('#dkStage .dk').forEach(c => {
+    const k = +c.dataset.j - DK.p, ak = Math.abs(k);
+    c.style.transform = `rotate(${k * DK.th}rad) scale(${1 - Math.min(ak, 3) * .045})`;
+    c.style.zIndex = String(100 - Math.round(ak * 10));
+    c.style.visibility = ak > 1.7 ? 'hidden' : '';
+    c.classList.toggle('cur', ak < .5);
+  });
+  const i = Math.max(0, Math.min(n, Math.round(DK.p)));
+  const cnt = document.getElementById('dkCount'); if (cnt) cnt.textContent = i < n ? `${i + 1} из ${n}` : 'итог';
+  const dots = document.getElementById('dkDots');
+  if (dots) dots.querySelectorAll('i').forEach((d, j) => d.classList.toggle('on', j === i));
+}
+function dkDots() {
+  const dots = document.getElementById('dkDots'); if (!dots) return;
+  dots.innerHTML = DW.list.map(r => `<i class="${getOcc(r)?.status === 'done' ? 'ok' : ''}"></i>`).join('') + '<i></i>';
+}
+function dkRedraw(j, keepScroll) {
+  const c = document.querySelector(`#dkStage .dk[data-j="${j}"] .dk-in`); if (!c) return;
+  const sc = c.scrollTop; c.innerHTML = dkCardHtml(j); if (keepScroll !== false) c.scrollTop = sc;
+}
+function dkRedrawAll() { BAL = {}; COV = {}; PM = null; for (let j = 0; j <= DW.list.length; j++) dkRedraw(j); dkDots(); dkPlace(); }
+function dkOpen() {
+  if (sheetFn) hideSheet();
+  const n = DW.list.length, el = document.createElement('div'); el.id = 'deck';
+  el.innerHTML = `<div class="dk-bg"></div><div class="dk-head"><button class="x" data-a="dkClose" aria-label="Закрыть итог дня">✕</button></div>
+    <div class="dk-stage" id="dkStage">${Array.from({ length: n + 1 }, (_, j) => `<section class="dk" data-a="dkGo" data-j="${j}"><div class="dk-in">${dkCardHtml(j)}</div></section>`).join('')}</div>
+    <div class="dk-foot" id="dkDots"></div>`;
+  document.body.appendChild(el); document.body.classList.add('deck-open');
+  if (history.state && history.state.sh) history.replaceState({ dk: 1 }, ''); else history.pushState({ dk: 1 }, '');
+  DK = { p: DW.i }; dkMeasure(); dkDots(); dkPlace();
+}
+function dkClose(fromBack) {
+  if (!DK) return;
+  for (let j = 0; j < DW.list.length; j++) dkCommit(j);
+  cancelAnimationFrame(DK.raf); DK = null; DW = null;
+  const el = dkEl(); if (el) el.remove(); document.body.classList.remove('deck-open');
+  if (!fromBack && history.state && history.state.dk) history.back();
+  refresh();
+}
+// плавный доворот колеса до карточки
+function dkAnimTo(t) {
+  const n = DW.list.length; t = Math.max(0, Math.min(n, t));
+  const p0 = DK.p, d = t - p0, dur = Math.min(650, 260 + Math.abs(d) * 140), t0 = performance.now();
+  cancelAnimationFrame(DK.raf);
+  const step = now => {
+    if (!DK) return;
+    const x = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - x, 3);
+    DK.p = p0 + d * e; dkPlace();
+    if (x < 1) DK.raf = requestAnimationFrame(step); else dkSettle(t);
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { DK.p = t; dkPlace(); dkSettle(t); } else DK.raf = requestAnimationFrame(step);
+}
+function dkSettle(t) {
+  DK.p = t; dkPlace();
+  if (t === DW.i) return;
+  const old = DW.i; DW.i = t;
+  dkCommit(old);
+  BAL = {}; COV = {}; PM = null; render();
+  for (let j = 0; j <= DW.list.length; j++) if (j !== t) dkRedraw(j);   // у текущей не трогаем прокрутку и текст
+  if (t === DW.list.length) dkRedraw(t, false);
+  dkDots(); dkPlace();
+}
+// палец: тянем — колесо крутится вслед, отпускаем — доворачивается с учётом скорости
+let DG = null, dkNoClick = false;
+const dkPx = () => Math.max(130, DK.W * .48);          // сколько пикселей пальцем — одна карточка
+function dgStart(target, x, y, ts, kind) {
+  if (!DK || !target.closest || !target.closest('#dkStage')) return;
+  const fl = target.closest('textarea,input,select'); if (fl && fl === document.activeElement) return;   // в поле, где сейчас печатают, палец двигает курсор
+  cancelAnimationFrame(DK.raf);
+  DG = { kind, x, y, p: DK.p, on: false, pts: [[ts, x]] };
+}
+function dgMove(x, y, ts) {          // true — жест наш, прокрутку страницы не пускаем
+  if (!DG) return false;
+  const dx = x - DG.x, dy = y - DG.y;
+  if (!DG.on) {
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return false;
+    if (Math.abs(dy) > Math.abs(dx) * 1.2) { DG = null; dkBack(); return false; }   // это прокрутка карточки вниз-вверх
+    DG.on = true; DG.x = x; DG.p = DK.p;
+    const ae = document.activeElement; if (ae && ae.closest && ae.closest('#dkStage')) ae.blur();
+  }
+  const n = DW.list.length;
+  let p = DG.p - (x - DG.x) / dkPx();
+  if (p < 0) p = p * .3; if (p > n) p = n + (p - n) * .3;            // у краёв колода пружинит
+  DK.p = p; dkPlace();
+  DG.pts.push([ts, x]); if (DG.pts.length > 5) DG.pts.shift();
+  return true;
+}
+function dgEnd(ts) {
+  if (!DG) return; const g = DG; DG = null; if (!g.on) return;
+  dkNoClick = true; setTimeout(() => { dkNoClick = false; }, 80);
+  const a = g.pts[0], b = g.pts[g.pts.length - 1], dt = Math.max(1, b[0] - a[0]);
+  const v = (ts - b[0] > 90) ? 0 : (b[1] - a[1]) / dt;               // палец остановился перед тем, как отпустить — без разгона
+  const base = Math.round(g.p), tm = DK.p - v * 220 / dkPx();
+  let t = Math.round(tm);
+  if (t === base && (Math.abs(tm - base) > .25 || Math.abs(v) > .2)) t = base + (tm > base || v < 0 ? 1 : -1);   // потянули на четверть или лёгкий взмах — перелистываем
+  dkAnimTo(t);
+}
+function dkBack() { if (DK && Math.abs(DK.p - Math.round(DK.p)) > .001) dkAnimTo(Math.round(DK.p)); }
+// касания (телефон)
+document.addEventListener('touchstart', e => { if (DK && e.touches.length === 1) { const t = e.touches[0]; dgStart(e.target, t.clientX, t.clientY, e.timeStamp, 'touch'); } else if (DG) { DG = null; dkBack(); } }, { passive: true });
+document.addEventListener('touchmove', e => { if (!DG || DG.kind !== 'touch') return; const t = e.touches[0]; if (dgMove(t.clientX, t.clientY, e.timeStamp) && e.cancelable) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchend', e => { if (DG && DG.kind === 'touch') dgEnd(e.timeStamp); }, { passive: true });
+document.addEventListener('touchcancel', () => { if (DG && DG.kind === 'touch') { const on = DG.on; DG = null; if (on) dkBack(); } }, { passive: true });
+// мышь (компьютер)
+document.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button === 0) dgStart(e.target, e.clientX, e.clientY, e.timeStamp, 'mouse'); });
+document.addEventListener('pointermove', e => { if (DG && DG.kind === 'mouse' && e.pointerType === 'mouse') dgMove(e.clientX, e.clientY, e.timeStamp); });
+document.addEventListener('pointerup', e => { if (DG && DG.kind === 'mouse' && e.pointerType === 'mouse') dgEnd(e.timeStamp); });
+document.addEventListener('click', e => { if (dkNoClick && e.target.closest('#dkStage')) { e.stopPropagation(); e.preventDefault(); } }, true);
+window.addEventListener('resize', () => { if (DK) { dkMeasure(); dkPlace(); } });
+
 /* ---------- итог дня: по очереди все сегодняшние и неотмеченные занятия ---------- */
 let DW = null;
 function dayList(all) {   // из блока «Сегодня» — сегодня и неотмеченные за неделю; из «Не отмечено» — все
@@ -1453,41 +1738,6 @@ function dayList(all) {   // из блока «Сегодня» — сегодн
   const td = occ(t, t).filter(o => o.status !== 'cancel' || o.charge).map(refOf);
   return [...new Set(un.concat(td))];
 }
-function sDay() {
-  if (!DW) return null;
-  if (DW.i >= DW.list.length) {
-    const L = DW.list.map(getOcc).filter(Boolean), dn = L.filter(o => o.status === 'done').length, pdN = L.filter(o => cov(o.sid).paid.has(refOf(o))).length;
-    const owe = [...new Set(L.map(o => o.sid))].map(stu).filter(s => cov(s.id).owed > 0);
-    return `<h2>День закрыт ✓</h2><div class="stats"><div><small>Проведено</small><b>${dn} из ${L.length}</b></div><div><small>Оплачено</small><b>${pdN} из ${L.length}</b></div></div>
-      ${owe.length ? `<div class="box"><b>Долги</b>${owe.map(s => `<div class="row" data-a="openStu" data-id="${s.id}"><span>${esc(s.name)}</span><b class="neg">${rub(cov(s.id).owed)}</b></div>`).join('')}</div>` : '<p class="muted">Долгов нет 👍</p>'}
-      <div class="btns"><button class="pri" data-a="close">Готово</button></div>`;
-  }
-  const ref = DW.list[DW.i], o0 = getOcc(ref); if (!o0) { DW.i++; return sDay(); }
-  const dr = DRAFT[ref], o = dr ? Object.assign({}, o0, { topic: dr.topic ?? o0.topic, hw: dr.hw ?? o0.hw }) : o0;
-  const s = stu(o.sid), c = cov(o.sid), paidNow = c.paid.has(ref), dd = c.due.get(ref);
-  const st = (v, n) => `<button class="${(v === 'done' && o.status === 'done') || (v === 'cancel' && o.status === 'cancel' && !o.charge) || (v === 'late' && o.charge) ? 'on' : ''}" data-a="dwStatus" data-v="${v}">${n}</button>`;
-  return `<p class="muted" style="margin:0 40px 6px 0">Итог дня · ${DW.i + 1} из ${DW.list.length}</p>
-    <h2>${esc(s.name)}</h2><p class="muted">${fmtD(o.date)} · ${o.time}–${endT(o.time, o.dur)}${o.label ? ' · ' + esc(o.label) : ''}</p>
-    <div class="seg" style="margin-bottom:10px">${st('done', '✓ Провёл')}${st('cancel', '✕ Отмена')}${st('late', 'Отмена с оплатой')}</div>
-    ${o.status === 'cancel' && !o.charge ? '' : `<div class="row" style="border:0"><span>${paidNow ? '<span class="paid">Оплачено ✓</span>' : `Оплата: <b class="neg">${rub(dd != null ? dd : priceOf(o))}</b>`}</span>
-      ${paidNow && !S.pays.some(p => p.ref === ref) ? '<small class="muted">из предоплаты</small>' : `<button class="btn" style="min-height:38px;padding:6px 12px" data-a="dwPay">${paidNow ? 'Отменить оплату' : '₽ Оплачено'}</button>`}</div>`}
-    ${prevBlock(prevHw(o))}
-    <label>Что проходили<textarea id="f_topic" data-draft="${ref}" rows="2" placeholder="тема, что получилось и нет">${esc(o.topic || '')}</textarea></label>
-    <label>Домашнее задание<textarea id="f_hw" data-draft="${ref}" rows="2" placeholder="что задано">${esc(o.hw || '')}</textarea></label>
-    <label>Ошибки на занятии (в словарик, через запятую)<input id="f_errs" value="${esc(DW.errs || '')}" placeholder="например: расчёт, в течение"></label>
-    <div class="btns">${DW.i ? '<button class="btn" data-a="dwPrev">← Назад</button>' : ''}<button class="pri" data-a="dwNext">${DW.i + 1 < DW.list.length ? 'Дальше →' : 'Готово'}</button></div>`;
-}
-function dwKeep() {     // поле «ошибки» не черновик — сохраняем его значение между перерисовками
-  const e = document.getElementById('f_errs'); DW.errs = e ? e.value : '';
-}
-function dwSaveNotes() {
-  const ref = DW.list[DW.i], o = getOcc(ref); if (!o) return;
-  const topic = val('f_topic'), hw = val('f_hw'), errs = val('f_errs');
-  setOcc(o, { topic: topic || undefined, hw: hw || undefined });
-  if (errs) addWords(stu(o.sid), errs, o.date); DW.errs = '';
-  delete DRAFT[ref]; saveDraft(); save();
-}
-
 function sPayPick() {
   const L = S.students.filter(s => !s.archived).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
   return `<h2>Записать оплату</h2><p class="muted">Выберите ученика</p><div class="box">${L.map(s => `<div class="row" data-a="payForm" data-id="${s.id}"><span>${esc(s.name)}</span><small>${cov(s.id).owed ? `долг ${rub(cov(s.id).owed)}` : ''} ›</small></div>`).join('') || '<p class="muted" style="margin:0">Учеников пока нет.</p>'}</div>`;
@@ -1700,7 +1950,7 @@ let DRAFT = {}; try { DRAFT = JSON.parse(localStorage.getItem('uchet-draft') || 
 const saveDraft = () => { try { localStorage.setItem('uchet-draft', JSON.stringify(DRAFT)); } catch (e) {} };
 document.addEventListener('input', e => {
   const r = e.target.dataset && e.target.dataset.draft; if (!r) return;
-  DRAFT[r] = DRAFT[r] || {}; DRAFT[r][e.target.id === 'f_topic' ? 'topic' : 'hw'] = e.target.value; saveDraft();
+  DRAFT[r] = DRAFT[r] || {}; DRAFT[r][{ f_topic: 'topic', f_hw: 'hw', f_prepnext: 'prep' }[e.target.id]] = e.target.value; saveDraft();
 });
 function sNote(ref) {
   const o0 = getOcc(ref); if (!o0) return null;
@@ -1712,6 +1962,8 @@ function sNote(ref) {
     <label>Что проходили<textarea id="f_topic" data-draft="${ref}" rows="3" placeholder="тема, что разобрали, что не получилось">${esc(o.topic || '')}</textarea></label>
     <label>Ошибки на занятии (в словарик, через запятую)<input id="f_errs" placeholder="например: расчёт, в течение"></label>
     <label>Домашнее задание<textarea id="f_hw" data-draft="${ref}" rows="3" placeholder="что задано к следующему разу">${esc(o.hw || '')}</textarea></label>
+    <label>К следующему занятию подготовить<textarea id="f_prepnext" data-draft="${ref}" rows="2" placeholder="каждый пункт с новой строки: распечатать вариант 14, найти текст для сочинения">${esc(dr && dr.prep != null ? dr.prep : prepSrcText(ref))}</textarea></label>
+    <p class="muted" style="font-size:12px;margin:-6px 0 8px">Появится в списке к следующему занятию ${esc(stu(o.sid).name)}${o.label ? ' (' + esc(o.label) + ')' : ''}.</p>
     ${(() => {
       const s = stu(o.sid); if (!s.prog) return '';
       const st = s.prog.st || {}, L = progTopics(s), ps = progStat(s), secs = [...new Set(L.map(x => x.sec))];
@@ -2032,6 +2284,7 @@ const A = {
       if (!topic) topic = topicName(s, pt);
     }
     setOcc(o, { topic: topic || undefined, hw: val('f_hw') || undefined, ptopic: pt || undefined });
+    prepSaveFrom(o, document.getElementById('f_prepnext')?.value); save();
     const ne = addWords(s, val('f_errs'), o.date); if (ne) save();
     delete DRAFT[d.r]; saveDraft();
     closeSheet(); toast('Заметки сохранены'); refresh();
@@ -2220,18 +2473,21 @@ const A = {
   holAsk: d => openSheet(() => sHolAsk(d.id)),
   holTold: d => { const x = S.hols.find(v => v.id === d.id); x.told = x.told || []; const i = x.told.indexOf(d.s); if (i >= 0) x.told.splice(i, 1); else x.told.push(d.s); save(); render(); drawSheet(); },
   holText: d => shareText(holMsg(S.hols.find(v => v.id === d.id))),
-  dayOpen: d => { const list = dayList(d && d.all); if (!list.length) return toast('Сегодня отмечать нечего'); DW = { list, i: 0 }; openSheet(sDay); },
-  dwStatus: d => {
-    dwKeep(); const o = getOcc(DW.list[DW.i]);
+  dayOpen: d => { const list = dayList(d && d.all); if (!list.length) return toast('Сегодня отмечать нечего'); DW = { list, i: 0 }; dkOpen(); },
+  dkClose: () => dkClose(),
+  dkGo: d => { if (DK && +d.j !== Math.round(DK.p)) dkAnimTo(+d.j); },
+  dkStatus: d => {
+    const o = getOcc(d.r); if (!o) return;
     if (d.v === 'done') setOcc(o, o.status === 'done' ? { status: undefined, price: undefined, charge: undefined } : { status: 'done', price: lessonPrice(o), charge: undefined });
     else if (d.v === 'cancel') setOcc(o, o.status === 'cancel' && !o.charge ? { status: undefined } : { status: 'cancel', price: undefined, charge: undefined });
     else setOcc(o, o.charge ? { status: undefined, price: undefined, charge: undefined } : { status: 'cancel', charge: true, price: lessonPrice(o) });
-    BAL = {}; COV = {}; render(); drawSheet();
+    save(); BAL = {}; COV = {}; PM = null; render(); dkRedrawAll();
   },
-  dwPay: () => { dwKeep(); A.quickPay({ r: DW.list[DW.i] }); drawSheet(); },
-  dwNext: () => { dwSaveNotes(); DW.i++; BAL = {}; COV = {}; render(); drawSheet(); $('#panel').scrollTop = 0; },
-  dwPrev: () => { dwSaveNotes(); DW.i = Math.max(0, DW.i - 1); render(); drawSheet(); $('#panel').scrollTop = 0; },
+  dkPay: d => { A.quickPay({ r: d.r }); },
   payPick: () => openSheet(sPayPick),
+  prepAllOpen: () => openSheet(sPrepAll),
+  prepAdd: d => { const t = val('f_prepadd'); if (!t) return toast('Напишите, что подготовить'); const o = getOcc(d.r); prepAll().push({ id: uid(), sid: o.sid, k: subjKey(o), ref: d.r, t }); save(); PM = null; render(); drawSheet(); },
+
   intakeForm: d => openSheet(() => sIntake(d.id)),
   trialLeft: d => {
     const s = stu(d.id); if (!confirm(`«${s.name}» не остался после пробного? Ученик уйдёт в архив вместе с анкетой, постоянные занятия с завтра уберутся.`)) return;
@@ -2371,6 +2627,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if (tab === 'more') render(); });
+
 
 if (S.hourlyOk === undefined && !S.students.some(s => !s.archived && activeSlots(s.id).some(x => x.dur !== 60))) { S.hourlyOk = true; save(); }
 render();
