@@ -10,7 +10,8 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      // удаляем только свои старые запасы: у «Философии» в папке filosofiya свой запас, его не трогаем
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('uchet-app-') && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -18,6 +19,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // папка filosofiya — отдельное приложение со своим помощником; её запросы не перехватываем
+  if (new URL(req.url).pathname.includes('/filosofiya/')) return;
   const key = req.mode === 'navigate' ? './index.html' : req;
   // описание приложения (manifest) всегда берём свежим, чтобы Chrome видел актуальные данные для установки
   if (req.url.endsWith('.webmanifest')) {

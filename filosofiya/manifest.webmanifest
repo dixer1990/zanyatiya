@@ -1,0 +1,22 @@
+{
+  "name": "Философия науки · 90 билетов",
+  "short_name": "Философия",
+  "description": "Подготовка к кандидатскому экзамену по истории и философии науки: конспекты, тесты, ответ вслух",
+  "id": "./?app=filosofiya",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f3ee",
+  "theme_color": "#2f3a6b",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "5 минут", "url": "./#/quick", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Пробный экзамен", "url": "./#/exam", "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
