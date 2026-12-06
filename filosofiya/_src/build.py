@@ -39,14 +39,16 @@ raw = open(B + 'inserts.txt', encoding='utf8').read().split('### ')[1:]
 for chunk in raw:
     head, *body = chunk.strip('\n').split('\n')
     qs, kind, author, work = [h.strip() for h in head.split('|', 3)]
-    note = ''; paras = []; cur = []
+    note = ''; paras = []; cur = []; read = None
     for l in body:
         if l.startswith('>>'): note = l[2:].strip(); continue
+        if l.startswith('@@'):
+            t, _, u = l[2:].partition('||'); read = {'t': t.strip(), 'u': u.strip() or None}; continue
         if not l.strip():
             if cur: paras.append(' '.join(cur)); cur = []
         else: cur.append(l.strip())
     if cur: paras.append(' '.join(cur))
-    INS.append({'q': [int(v) for v in qs.split(',')], 'k': kind, 'a': author, 'w': work, 'p': paras, 'n': note})
+    INS.append({'q': [int(v) for v in qs.split(',')], 'k': kind, 'a': author, 'w': work, 'p': paras, 'n': note, 'r': read})
 
 # ---------- references ----------
 REF = {'N': [], 'T': [], 'D': []}

@@ -215,7 +215,8 @@ function pageHtml(ins, i) {
     <div class="small" style="font-style:italic;color:#6b5a38;margin-bottom:10px">${esc(ins.w)}</div>
     ${ins.p.map(p => `<p>${esc(p)}</p>`).join('')}
     ${ins.n ? `<div class="note"><b>Зачем это здесь.</b> ${esc(ins.n)}</div>` : ''}
-    <div class="foot">${tx ? 'Для цитирования на письме сверяйтесь с изданием' : 'Текст автора охраняется авторским правом — здесь его суть своими словами'}</div>
+    ${ins.r ? `<div class="note"><b>Где прочитать.</b> ${esc(ins.r.t)}${ins.r.u ? ` — <a href="${esc(ins.r.u)}" target="_blank" rel="noopener">открыть текст</a> <span class="small">(нужен интернет)</span>` : ''}</div>` : ''}
+    <div class="foot">${tx ? 'Для цитирования на письме сверяйтесь с изданием' : 'Текст автора охраняется авторским правом — здесь его суть своими словами, а сам текст — в издании, указанном выше'}</div>
   </div>`;
 }
 
