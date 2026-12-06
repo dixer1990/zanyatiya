@@ -4,7 +4,7 @@ K = json.load(open(B + 'konspekt.json', encoding='utf8'))
 
 # ---------- tests ----------
 T = {}
-for fn in ['tests1.txt', 'tests2.txt', 'tests3.txt', 'tests4.txt']:
+for fn in ['tests1.txt', 'tests2.txt', 'tests3.txt', 'tests4.txt', 'tests5.txt']:
     q = None
     for ln, line in enumerate(open(B + fn, encoding='utf8'), 1):
         line = line.rstrip('\n')
